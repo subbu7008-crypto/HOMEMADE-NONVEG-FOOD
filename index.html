@@ -28,7 +28,52 @@ $('saveNewPassword').onclick=async()=>{let password=$('newPassword').value,confi
 if(new URLSearchParams(window.location.search).get('reset')==='1'){$('resetPanel').classList.remove('hidden');$('login').classList.add('hidden');}
 $('signOut').onclick=async()=>{await sb.auth.signOut();user=null;authUI()};
 async function loadAdmin(){let {data:p,error}=await sb.from('owner_profiles').select('role').eq('user_id',user.id).maybeSingle();if(error||p?.role!=='owner'){await sb.auth.signOut();user=null;authUI();return alert('This account is not authorized as owner. Check owner_profiles.')}await loadManage();await loadOrders();await report();if(channel)sb.removeChannel(channel);channel=sb.channel('owner-live-orders').on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>{loadOrders();report()}).subscribe()}
-async function loadManage(){let {data,error}=await sb.from('products').select('*').order('sort_order');if(error)return $('manage').textContent=error.message;$('manage').innerHTML=(data||[]).map(p=>`<div class="line" style="align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:190px"><label>Product name</label><input id="n-${p.id}" value="${esc(p.name)}"><label>Description</label><textarea id="d-${p.id}">${esc(p.description||'')}</textarea><label>Unit / pack size</label><input id="u-${p.id}" value="${esc(p.unit||'')}" placeholder="1 kg"><label>Food photo URL</label><input id="i-${p.id}" type="url" value="${esc(p.image_url||'')}" placeholder="https://..."></div><div style="width:105px"><label>Price (₹)</label><input id="p-${p.id}" type="number" min="1" value="${Number(p.selling_price||0)}"><label>Food cost (₹)</label><input id="c-${p.id}" type="number" min="0" value="${Number(p.food_cost||0)}"><label>Live</label><input id="a-${p.id}" type="checkbox" style="width:auto" ${p.is_available?'checked':''}></div></div>`).join('')||'<p>No products found.</p>'}
+
+async function loadManage(){
+  let {data,error}=await sb.from('products').select('*').order('sort_order');
+  if(error)return $('manage').textContent=error.message;
+
+  $('manage').innerHTML=(data||[]).map(p=>`
+    <div class="line" style="align-items:flex-start;flex-wrap:wrap">
+      <div style="flex:1;min-width:190px">
+        <label>Product name</label>
+        <input id="n-${p.id}" value="${esc(p.name)}">
+        <label>Description</label>
+        <textarea id="d-${p.id}">${esc(p.description||'')}</textarea>
+        <label>Unit / pack size</label>
+        <input id="u-${p.id}" value="${esc(p.unit||'')}">
+        <label>Food photo URL</label>
+        <input id="i-${p.id}" type="url" value="${esc(p.image_url||'')}">
+        <button type="button" data-delete="${p.id}" style="background:#c62828;color:white;margin-top:10px">
+          Delete product
+        </button>
+      </div>
+      <div style="width:105px">
+        <label>Price (₹)</label>
+        <input id="p-${p.id}" type="number" min="1" value="${Number(p.selling_price||0)}">
+        <label>Food cost (₹)</label>
+        <input id="c-${p.id}" type="number" min="0" value="${Number(p.food_cost||0)}">
+        <label>Live</label>
+        <input id="a-${p.id}" type="checkbox" style="width:auto" ${p.is_available?'checked':''}>
+      </div>
+    </div>
+  `).join('')||'<p>No products found.</p>';
+
+  $('manage').querySelectorAll('[data-delete]').forEach(button=>{
+    button.onclick=async()=>{
+      const id=button.dataset.delete;
+      if(!confirm('Are you sure you want to delete this product?'))return;
+
+      const {error}=await sb.from('products').delete().eq('id',id);
+      if(error)return alert('Delete failed: '+error.message);
+
+      alert('Product deleted successfully.');
+      await loadManage();
+      await loadMenu();
+    };
+  });
+}
+
 $('save').onclick=async()=>{let {data,error}=await sb.from('products').select('id');if(error)return alert(error.message);for(let p of data){let name=$('n-'+p.id).value.trim();let price=Number($('p-'+p.id).value),cost=Number($('c-'+p.id).value);if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0)return alert('Check product name, selling price and food cost.');let patch={name,description:$('d-'+p.id).value.trim(),unit:$('u-'+p.id).value.trim(),image_url:$('i-'+p.id).value.trim()||null,selling_price:price,food_cost:cost,is_available:$('a-'+p.id).checked,updated_at:new Date().toISOString()};let {error:e}=await sb.from('products').update(patch).eq('id',p.id);if(e)return alert('Could not save '+name+': '+e.message)}alert('Menu changes saved successfully.');await loadManage();await loadMenu()};
 $('addProduct').onclick=async()=>{let name=$('newName').value.trim(),price=Number($('newPrice').value),cost=Number($('newCost').value||0),unit=$('newUnit').value.trim(),description=$('newDescription').value.trim(),image_url=$('newImage').value.trim()||null;if(!name||!Number.isFinite(price)||price<=0||!unit)return alert('Enter product name, a valid selling price and unit / pack size.');let {data:existing,error:checkError}=await sb.from('products').select('sort_order').order('sort_order',{ascending:false}).limit(1);if(checkError)return alert(checkError.message);let sort_order=(existing?.[0]?.sort_order||0)+1;let {error}=await sb.from('products').insert({name,description,unit,selling_price:price,food_cost:cost,is_available:true,sort_order,image_url});if(error)return alert('Product was not added: '+error.message);alert('New food item added successfully.');['newName','newPrice','newCost','newUnit','newDescription','newImage'].forEach(id=>$(id).value='');await loadManage();await loadMenu()};
 async function loadOrders(){let {data,error}=await sb.from('orders').select('*,order_items(*)').order('created_at',{ascending:false}).limit(100);if(error)return $('orders').textContent=error.message;$('orders').innerHTML=data.map(o=>`<article><b>Order #${o.order_number}</b> • ${esc(o.status)}<div class="muted">${new Date(o.created_at).toLocaleString('en-IN')}</div>${esc(o.customer_name)} • ${esc(o.customer_phone)}<br>${esc(o.order_type)} • ${esc(o.delivery_area||'Pickup')}<br>${esc(o.delivery_address||'')}<p>${(o.order_items||[]).map(i=>esc(i.product_name)+' × '+i.quantity).join(', ')}</p><b>${money(o.total)}</b><label>Status</label><select data-status="${o.id}">${['new','accepted','preparing','ready_for_pickup','out_for_delivery','delivered','cancelled'].map(s=>`<option value="${s}" ${s===o.status?'selected':''}>${s.replaceAll('_',' ')}</option>`).join('')}</select></article>`).join('')||'No orders yet';document.querySelectorAll('[data-status]').forEach(s=>s.onchange=async()=>{let {error}=await sb.from('orders').update({status:s.value,updated_at:new Date().toISOString()}).eq('id',s.dataset.status);if(error)alert(error.message);else report()})}
