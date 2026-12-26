@@ -5,7 +5,7 @@
 <section id="shop"><div class="hero"><div class="hero-kicker">Freshly prepared • Homemade goodness</div><h1>Authentic Homemade Flavours</h1><p>Every Bite Feels Like Home ❤️</p><p>Freshly Prepared. Full of Flavour.</p><div class="hero-note">Home delivery across selected Hyderabad areas • Customer pickup available</div></div><div class="layout"><section><h2>Our menu</h2><div id="products">Loading menu…</div></section><aside class="panel"><h2>Your cart</h2><div id="cart" class="muted">Your cart is empty.</div><div class="line"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="line"><span>Delivery</span><b id="fee">₹0</b></div><div class="total"><span>Total</span><span id="total">₹0</span></div>
 <label>Name</label><input id="customer" placeholder="Your name"><label>Mobile</label><input id="phone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"><label>Order type</label><select id="type"><option value="delivery">Home delivery</option><option value="pickup">Pickup</option></select><div id="addressBox"><label>Area</label><select id="area"><option value="Nizampet">Nizampet</option><option value="Bachupally">Bachupally</option><option value="Pragathi Nagar">Pragathi Nagar</option><option value="Miyapur">Miyapur</option><option value="Kukatpally">Kukatpally</option><option value="KPHB">KPHB</option><option value="Begumpet">Begumpet</option><option value="Ameerpet">Ameerpet</option><option value="Secunderabad">Secunderabad</option><option value="Madhapur">Madhapur</option><option value="Kondapur">Kondapur</option><option value="Hitech City">Hitech City</option><option value="Gachibowli">Gachibowli</option><option value="Manikonda">Manikonda</option><option value="Banjara Hills">Banjara Hills</option><option value="Other Hyderabad">Other Hyderabad Area</option></select><div id="otherAreaBox" class="hidden"><label>Enter your Hyderabad locality</label><input id="otherArea" placeholder="Enter your locality"></div><label>Full address</label><textarea id="address" placeholder="House number, street, landmark"></textarea></div><label>Payment</label><select id="payment"><option value="cash_on_delivery">Cash on delivery</option><option value="cash_on_pickup">Cash on pickup</option></select><label>Notes</label><textarea id="notes"></textarea><button class="primary" id="place">Place order</button><p class="muted">UPI will be added later.</p></aside></div></section>
 <section id="admin" class="hidden"><div class="admin-grid"><div class="panel static"><h2>Owner login</h2><div id="login"><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="signIn">Sign in</button><button class="secondary" id="forgotPassword" type="button" style="width:100%;margin-top:8px">Forgot password?</button></div><div id="resetPanel" class="hidden"><p class="muted">Enter your new owner password below.</p><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"><button class="primary" id="saveNewPassword" type="button">Update password</button></div><div id="signed" class="hidden"><p id="who"></p><button class="secondary" id="signOut">Sign out</button></div></div><div class="panel static"><h2>Today's sales & profit</h2><div id="report" class="muted">Sign in to view.</div></div></div><div id="adminArea" class="hidden"><div class="panel static" style="margin-top:14px"><h2>Manage menu</h2><p class="muted">Add new products, edit details, prices and availability. Hidden products will not appear to customers.</p><div id="manage"></div><button class="primary" id="save">Save changes</button></div>
-<div class="panel static" style="margin-top:14px"><h2>Add new food item</h2><div class="admin-grid"><div><label>Product name</label><input id="newName" placeholder="e.g. Chicken Curry with Bone"></div><div><label>Selling price (₹)</label><input id="newPrice" type="number" min="1" step="1" placeholder="550"></div><div><label>Food cost (₹)</label><input id="newCost" type="number" min="0" step="1" placeholder="300"></div><div><label>Unit / pack size</label><input id="newUnit" placeholder="1 kg"></div></div><label>Description</label><textarea id="newDescription" placeholder="Short description for customers"></textarea><label>Food photo URL (optional)</label><input id="newImage" type="url" placeholder="https://...jpg"><button class="primary" id="addProduct">Add product to menu</button><p class="muted">To remove an item from the customer menu, uncheck its Live option and save changes. This preserves old order records.</p></div><div class="panel static" style="margin-top:14px"><h2>Live orders</h2><div id="orders" class="orders"></div></div></div></section></main><footer><strong>HOMEMADE NONVEG FOOD</strong>Freshly prepared homemade non-veg specials<br>Hyderabad service area • Home delivery & customer pickup<br>Orders & enquiries: <a href="tel:9885328488">9885328488</a><br>Thank you for supporting our homemade food business ❤️</footer>
+<div class="panel static" style="margin-top:14px"><h2>Add new food item</h2><div class="admin-grid"><div><label>Product name</label><input id="newName" placeholder="e.g. Chicken Curry with Bone"></div><div><label>Selling price (₹)</label><input id="newPrice" type="number" min="1" step="1" placeholder="550"></div><div><label>Food cost (₹)</label><input id="newCost" type="number" min="0" step="1" placeholder="300"></div><div><label>Unit / pack size</label><input id="newUnit" placeholder="1 kg"></div></div><label>Description</label><textarea id="newDescription" placeholder="Short description for customers"></textarea><label>Food photo</label><input id="newImageFile" type="file" accept="image/png,image/jpeg,image/webp"><div id="newImagePreview" class="muted" style="margin-top:8px">No image selected. Choose a JPG, PNG or WebP photo (max 5 MB).</div><button class="primary" id="addProduct">Add product to menu</button><p class="muted">To remove an item from the customer menu, uncheck its Live option and save changes. This preserves old order records.</p></div><div class="panel static" style="margin-top:14px"><h2>Live orders</h2><div id="orders" class="orders"></div></div></div></section></main><footer><strong>HOMEMADE NONVEG FOOD</strong>Freshly prepared homemade non-veg specials<br>Hyderabad service area • Home delivery & customer pickup<br>Orders & enquiries: <a href="tel:9885328488">9885328488</a><br>Thank you for supporting our homemade food business ❤️</footer>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 // Replace both placeholders with your project's URL and publishable key.
@@ -31,6 +31,26 @@ if(new URLSearchParams(window.location.search).get('reset')==='1'){$('resetPanel
 $('signOut').onclick=async()=>{await sb.auth.signOut();user=null;authUI()};
 async function loadAdmin(){let {data:p,error}=await sb.from('owner_profiles').select('role').eq('user_id',user.id).maybeSingle();if(error||p?.role!=='owner'){await sb.auth.signOut();user=null;authUI();return alert('This account is not authorized as owner. Check owner_profiles.')}await loadManage();await loadOrders();await report();if(channel)sb.removeChannel(channel);channel=sb.channel('owner-live-orders').on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>{loadOrders();report()}).subscribe()}
 
+async function uploadFoodImage(file, productId){
+  if(!file)return null;
+  const allowed=['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type))throw new Error('Please choose a JPG, PNG or WebP image.');
+  if(file.size>5*1024*1024)throw new Error('Image must be 5 MB or smaller.');
+  const safeName=file.name.toLowerCase().replace(/[^a-z0-9.-]/g,'-');
+  const path=`products/${productId}-${Date.now()}-${safeName}`;
+  const {error}=await sb.storage.from('product-images').upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  const {data}=sb.storage.from('product-images').getPublicUrl(path);
+  return data.publicUrl;
+}
+$('newImageFile').onchange=()=>{
+  const file=$('newImageFile').files?.[0];
+  if(!file){$('newImagePreview').textContent='No image selected.';return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){$('newImageFile').value='';$('newImagePreview').textContent='Choose JPG, PNG or WebP up to 5 MB.';return;}
+  const old=$('newImagePreview').querySelector('img');if(old?.dataset.objectUrl)URL.revokeObjectURL(old.dataset.objectUrl);
+  const url=URL.createObjectURL(file);$('newImagePreview').innerHTML=`<img src="${url}" data-object-url="${url}" alt="Selected food photo" style="width:150px;height:105px;object-fit:cover;border-radius:8px">`;
+};
+
 async function loadManage(){
   let {data,error}=await sb.from('products').select('*').order('sort_order');
   if(error)return $('manage').textContent=error.message;
@@ -44,8 +64,10 @@ async function loadManage(){
         <textarea id="d-${p.id}">${esc(p.description||'')}</textarea>
         <label>Unit / pack size</label>
         <input id="u-${p.id}" value="${esc(p.unit||'')}">
-        <label>Food photo URL</label>
-        <input id="i-${p.id}" type="url" value="${esc(p.image_url||'')}">
+        <label>Food photo</label>
+        <input id="i-${p.id}" type="hidden" value="${esc(p.image_url||'')}">
+        <input id="photo-${p.id}" type="file" accept="image/png,image/jpeg,image/webp" data-photo="${p.id}">
+        <div id="preview-${p.id}" class="muted" style="margin-top:6px">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" style="width:110px;height:80px;object-fit:cover;border-radius:8px">`:'No photo selected.'}</div>
         <button type="button" data-delete="${p.id}" style="background:#c62828;color:white;margin-top:10px">
           Delete product
         </button>
@@ -60,6 +82,16 @@ async function loadManage(){
       </div>
     </div>
   `).join('')||'<p>No products found.</p>';
+
+  $('manage').querySelectorAll('[data-photo]').forEach(input=>{
+    input.onchange=()=>{
+      const file=input.files?.[0],id=input.dataset.photo,preview=$('preview-'+id);
+      if(!file)return;
+      if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){input.value='';return alert('Choose a JPG, PNG or WebP image up to 5 MB.');}
+      const old=preview.querySelector('img');if(old?.dataset.objectUrl)URL.revokeObjectURL(old.dataset.objectUrl);
+      const url=URL.createObjectURL(file);preview.innerHTML=`<img src="${url}" data-object-url="${url}" alt="Selected food photo" style="width:110px;height:80px;object-fit:cover;border-radius:8px"><span class="muted">New photo selected — click Save changes to upload.</span>`;
+    };
+  });
 
   $('manage').querySelectorAll('[data-delete]').forEach(button=>{
     button.onclick=async()=>{
@@ -76,8 +108,36 @@ async function loadManage(){
   });
 }
 
-$('save').onclick=async()=>{let {data,error}=await sb.from('products').select('id');if(error)return alert(error.message);for(let p of data){let name=$('n-'+p.id).value.trim();let price=Number($('p-'+p.id).value),cost=Number($('c-'+p.id).value);if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0)return alert('Check product name, selling price and food cost.');let patch={name,description:$('d-'+p.id).value.trim(),unit:$('u-'+p.id).value.trim(),image_url:$('i-'+p.id).value.trim()||null,selling_price:price,food_cost:cost,is_available:$('a-'+p.id).checked,updated_at:new Date().toISOString()};let {error:e}=await sb.from('products').update(patch).eq('id',p.id);if(e)return alert('Could not save '+name+': '+e.message)}alert('Menu changes saved successfully.');await loadManage();await loadMenu()};
-$('addProduct').onclick=async()=>{let name=$('newName').value.trim(),price=Number($('newPrice').value),cost=Number($('newCost').value||0),unit=$('newUnit').value.trim(),description=$('newDescription').value.trim(),image_url=$('newImage').value.trim()||null;if(!name||!Number.isFinite(price)||price<=0||!unit)return alert('Enter product name, a valid selling price and unit / pack size.');let {data:existing,error:checkError}=await sb.from('products').select('sort_order').order('sort_order',{ascending:false}).limit(1);if(checkError)return alert(checkError.message);let sort_order=(existing?.[0]?.sort_order||0)+1;let {error}=await sb.from('products').insert({name,description,unit,selling_price:price,food_cost:cost,is_available:true,sort_order,image_url});if(error)return alert('Product was not added: '+error.message);alert('New food item added successfully.');['newName','newPrice','newCost','newUnit','newDescription','newImage'].forEach(id=>$(id).value='');await loadManage();await loadMenu()};
+$('save').onclick=async()=>{
+  const {data,error}=await sb.from('products').select('id');if(error)return alert(error.message);
+  $('save').disabled=true;
+  try{
+    for(let p of data){
+      let name=$('n-'+p.id).value.trim(),price=Number($('p-'+p.id).value),cost=Number($('c-'+p.id).value);
+      if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0)throw new Error('Check product name, selling price and food cost.');
+      let imageUrl=$('i-'+p.id).value.trim()||null;
+      const file=$('photo-'+p.id)?.files?.[0];
+      if(file)imageUrl=await uploadFoodImage(file,p.id);
+      let patch={name,description:$('d-'+p.id).value.trim(),unit:$('u-'+p.id).value.trim(),image_url:imageUrl,selling_price:price,food_cost:cost,is_available:$('a-'+p.id).checked,updated_at:new Date().toISOString()};
+      let {error:e}=await sb.from('products').update(patch).eq('id',p.id);if(e)throw new Error('Could not save '+name+': '+e.message);
+    }
+    alert('Menu changes saved successfully.');await loadManage();await loadMenu();
+  }catch(e){alert('Could not save menu changes: '+(e.message||e));}
+  finally{$('save').disabled=false;}
+};
+$('addProduct').onclick=async()=>{
+  let name=$('newName').value.trim(),price=Number($('newPrice').value),cost=Number($('newCost').value||0),unit=$('newUnit').value.trim(),description=$('newDescription').value.trim(),file=$('newImageFile').files?.[0]||null;
+  if(!name||!Number.isFinite(price)||price<=0||!unit)return alert('Enter product name, a valid selling price and unit / pack size.');
+  $('addProduct').disabled=true;
+  try{
+    let {data:existing,error:checkError}=await sb.from('products').select('sort_order').order('sort_order',{ascending:false}).limit(1);if(checkError)throw checkError;
+    let sort_order=(existing?.[0]?.sort_order||0)+1;
+    let image_url=file?await uploadFoodImage(file,'new-'+Date.now()):null;
+    let {error}=await sb.from('products').insert({name,description,unit,selling_price:price,food_cost:cost,is_available:true,sort_order,image_url});if(error)throw error;
+    alert('New food item added successfully.');['newName','newPrice','newCost','newUnit','newDescription','newImageFile'].forEach(id=>$(id).value='');$('newImagePreview').textContent='No image selected. Choose a JPG, PNG or WebP photo (max 5 MB).';await loadManage();await loadMenu();
+  }catch(e){alert('Product was not added: '+(e.message||e));}
+  finally{$('addProduct').disabled=false;}
+};
 async function loadOrders(){let {data,error}=await sb.from('orders').select('*,order_items(*)').order('created_at',{ascending:false}).limit(100);if(error)return $('orders').textContent=error.message;$('orders').innerHTML=data.map(o=>`<article><b>Order #${o.order_number}</b> • ${esc(o.status)}<div class="muted">${new Date(o.created_at).toLocaleString('en-IN')}</div>${esc(o.customer_name)} • ${esc(o.customer_phone)}<br>${esc(o.order_type)} • ${esc(o.delivery_area||'Pickup')}<br>${esc(o.delivery_address||'')}<p>${(o.order_items||[]).map(i=>esc(i.product_name)+' × '+i.quantity).join(', ')}</p><b>${money(o.total)}</b><label>Status</label><select data-status="${o.id}">${['new','accepted','preparing','ready_for_pickup','out_for_delivery','delivered','cancelled'].map(s=>`<option value="${s}" ${s===o.status?'selected':''}>${s.replaceAll('_',' ')}</option>`).join('')}</select></article>`).join('')||'No orders yet';document.querySelectorAll('[data-status]').forEach(s=>s.onchange=async()=>{let {error}=await sb.from('orders').update({status:s.value,updated_at:new Date().toISOString()}).eq('id',s.dataset.status);if(error)alert(error.message);else report()})}
 async function report(){let d=new Date().toLocaleDateString('en-CA');let {data,error}=await sb.from('daily_sales_profit').select('*').eq('sales_date',d).maybeSingle();if(error)return $('report').textContent=error.message;$('report').innerHTML=data?`Orders: <b>${data.order_count}</b><br>Food sales: <b>${money(data.food_sales)}</b><br>Delivery: <b>${money(data.delivery_collected)}</b><br>Food cost: <b>${money(data.estimated_food_cost)}</b><hr>Estimated gross profit: <b>${money(data.estimated_gross_profit)}</b><p class="muted">Excludes packaging, gas, labour and overheads.</p>`:'No sales recorded today.'}
 if(ready){
