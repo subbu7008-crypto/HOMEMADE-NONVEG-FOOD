@@ -68,9 +68,10 @@ async function loadManage(){
         <input id="i-${p.id}" type="hidden" value="${esc(p.image_url||'')}">
         <input id="photo-${p.id}" type="file" accept="image/png,image/jpeg,image/webp" data-photo="${p.id}">
         <div id="preview-${p.id}" class="muted" style="margin-top:6px">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" style="width:110px;height:80px;object-fit:cover;border-radius:8px">`:'No photo selected.'}</div>
-        <button type="button" data-delete="${p.id}" style="background:#c62828;color:white;margin-top:10px">
-          Delete product
-        </button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" data-save-product="${p.id}" style="background:#216b45;color:white">Save</button>
+          <button type="button" data-delete="${p.id}" style="background:#c62828;color:white">Delete</button>
+        </div>
       </div>
       <div style="width:105px">
         <label>Price (₹)</label>
@@ -90,6 +91,27 @@ async function loadManage(){
       if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){input.value='';return alert('Choose a JPG, PNG or WebP image up to 5 MB.');}
       const old=preview.querySelector('img');if(old?.dataset.objectUrl)URL.revokeObjectURL(old.dataset.objectUrl);
       const url=URL.createObjectURL(file);preview.innerHTML=`<img src="${url}" data-object-url="${url}" alt="Selected food photo" style="width:110px;height:80px;object-fit:cover;border-radius:8px"><span class="muted">New photo selected — click Save changes to upload.</span>`;
+    };
+  });
+
+  $('manage').querySelectorAll('[data-save-product]').forEach(button=>{
+    button.onclick=async()=>{
+      const id=button.dataset.saveProduct;
+      button.disabled=true;button.textContent='Saving…';
+      try{
+        const name=$('n-'+id).value.trim();
+        const price=Number($('p-'+id).value);
+        const cost=Number($('c-'+id).value);
+        if(!name||!Number.isFinite(price)||price<=0||!Number.isFinite(cost)||cost<0)throw new Error('Check product name, selling price and food cost.');
+        let imageUrl=$('i-'+id).value.trim()||null;
+        const file=$('photo-'+id)?.files?.[0];
+        if(file)imageUrl=await uploadFoodImage(file,id);
+        const patch={name,description:$('d-'+id).value.trim(),unit:$('u-'+id).value.trim(),image_url:imageUrl,selling_price:price,food_cost:cost,is_available:$('a-'+id).checked,updated_at:new Date().toISOString()};
+        const {error}=await sb.from('products').update(patch).eq('id',id);
+        if(error)throw error;
+        alert(name+' saved successfully.');
+        await loadManage();await loadMenu();
+      }catch(e){alert('Could not save product: '+(e.message||e));button.disabled=false;button.textContent='Save';}
     };
   });
 
