@@ -263,7 +263,7 @@ if (hero && tracking && shop) {
     const topLayout = document.createElement('div');
     topLayout.className = 'top-feature-layout';
 
-    hero.parentNode.insertBefore(topLayout, hero);
+    shop.insertBefore(topLayout, hero);
     topLayout.appendChild(hero);
     topLayout.appendChild(tracking);
 }
