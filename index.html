@@ -257,14 +257,14 @@ $('trackOrderBtn').addEventListener('click', async () => {
 });
 const hero = document.querySelector('#shop .hero');
 const tracking = document.getElementById('trackOrderSection');
-const menuLayout = document.querySelector('#shop .layout');
+const shop = document.getElementById('shop');
 
-if (hero && tracking) {
-  const topLayout = document.createElement('div');
-  topLayout.className = 'top-feature-layout';
+if (hero && tracking && shop) {
+    const topLayout = document.createElement('div');
+    topLayout.className = 'top-feature-layout';
 
-  hero.parentNode.insertBefore(topLayout, hero);
-  topLayout.appendChild(hero);
-  topLayout.appendChild(tracking);
+    shop.insertBefore(topLayout, hero);
+    topLayout.appendChild(hero);
+    topLayout.appendChild(tracking);
 }
 </script></body></html>
