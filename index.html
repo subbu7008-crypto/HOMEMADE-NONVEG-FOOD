@@ -262,7 +262,9 @@ const menuLayout = document.querySelector('#shop .layout');
 if (hero && tracking && menuLayout) {
   const topLayout = document.createElement('div');
   topLayout.className = 'top-feature-layout';
+
   menuLayout.parentNode.insertBefore(topLayout, menuLayout);
-  topLayout.append(hero, tracking);
+  topLayout.appendChild(hero);
+  topLayout.appendChild(tracking);
 }
 </script></body></html>
