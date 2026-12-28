@@ -255,7 +255,21 @@ $('trackOrderBtn').addEventListener('click', async () => {
     result.textContent = 'Order not found or details do not match. Please check and try again.';
   }
 });
-const hero = document.querySelector('#shop .hero');
+let liveTrackingTimer;
+
+$('trackOrderBtn').addEventListener('click', () => {
+  clearInterval(liveTrackingTimer);
+
+  const orderNumber = $('trackOrderNumber').value.trim();
+  const phone = $('trackOrderPhone').value.replace(/\D/g, '');
+
+  if (!orderNumber || phone.length !== 10) return;
+
+  liveTrackingTimer = setInterval(() => {
+    $('trackOrderBtn').click();
+  }, 15000);
+});
+  const hero = document.querySelector('#shop .hero');
 const tracking = document.getElementById('trackOrderSection');
 const shop = document.getElementById('shop');
 
