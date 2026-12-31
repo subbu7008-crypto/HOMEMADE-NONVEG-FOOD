@@ -354,8 +354,11 @@ const customerSb=ready?createClient(URL,KEY,{
   }
 }):null;
 let menu=[],cart={},user=null,channel=null,customerUser=null;
-$('customerAccountPopup').insertBefore($('customerAuthBox'), $('closeCustomerAccount'));
-$('customerAccountPopup').insertBefore($('customerSignedIn'), $('closeCustomerAccount'));$('customerAccountBtn').onclick=(e)=>{
+$('customerAccountPopup').append(
+  $('closeCustomerAccount'),
+  $('customerAuthBox'),
+  $('customerSignedIn')
+);$('customerAccountBtn').onclick = (e) => {
   e.stopPropagation();
   $('customerAccountPopup').classList.toggle('hidden');
 };
