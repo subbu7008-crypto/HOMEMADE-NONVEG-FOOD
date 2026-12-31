@@ -278,7 +278,14 @@ footer strong {
 .pickle-subsection > h3 {
   text-align: center !important;
   text-transform: uppercase !important;
-}</style></head><body><header><div class="brand">♧ HOMEMADE <span>NONVEG FOOD</span></div><nav><button id="shopTab" class="active">⌂ Home</button><button id="orderNowTab">Order Now</button><button id="adminTab">Owner Dashboard</button></nav></header><main>
+}</style></head><body><header><div class="brand">♧ HOMEMADE <span>NONVEG FOOD</span></div><nav><button id="shopTab" class="active">⌂ Home</button><button id="orderNowTab">Order Now</button><button id="adminTab">Owner Dashboard</button><button id="customerAccountBtn" type="button">👤 My Account</button></nav></header><div id="customerAccountPopup" class="hidden"
+style="position:fixed;top:75px;right:18px;z-index:9999;
+width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 100px);
+overflow:auto;background:#fff;padding:18px;border-radius:14px;
+border:1px solid #eadfd4;box-shadow:0 12px 32px rgba(0,0,0,.22)">
+  <h3>My Account</h3>
+  <button id="closeCustomerAccount" type="button">×</button>
+</div><main>
 <section id="shop"><div class="hero"><div class="hero-kicker">Freshly prepared • Homemade goodness</div><h1>Authentic Homemade Flavours</h1><p>Every Bite Feels Like Home ❤️</p><p>Freshly Prepared. Full of Flavour.</p><div class="hero-note">Home delivery across selected Hyderabad areas • Customer pickup available</div><div class="advance-notice">📅 Please place all orders at least 1 day in advance.</div></div><div class="layout"><section><div class="menu-section"><h2>Main Menu</h2><div id="mainProducts" class="products">Loading menu…</div></div><div class="menu-section"><h2>Pickles</h2><div class="pickle-subsection"><h3>Veg Pickles</h3><div id="vegPickles" class="products"><p class="empty-category">Veg pickles will be listed here.</p></div></div><div class="pickle-subsection"><h3>Non-Veg Pickles</h3><div id="nonvegPickles" class="products"><p class="empty-category">Loading pickles…</p></div></div></div></section><aside class="panel"><h2>Your cart</h2><div id="cart" class="muted">Your cart is empty.</div><div class="line"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="line"><span>Delivery</span><b id="fee">₹0</b></div><div class="total"><span>Total</span><span id="total">₹0</span></div>
 <label>Name</label><input id="customer" placeholder="Your name"><label>Mobile</label><input id="phone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"><label>Order type</label><select id="type"><option value="delivery">Home delivery</option><option value="pickup">Pickup</option></select><div id="addressBox"><label>Area</label><select id="area"><option value="Nizampet">Nizampet</option><option value="Bachupally">Bachupally</option><option value="Pragathi Nagar">Pragathi Nagar</option><option value="Miyapur">Miyapur</option><option value="Kukatpally">Kukatpally</option><option value="KPHB">KPHB</option><option value="Begumpet">Begumpet</option><option value="Ameerpet">Ameerpet</option><option value="Secunderabad">Secunderabad</option><option value="Madhapur">Madhapur</option><option value="Kondapur">Kondapur</option><option value="Hitech City">Hitech City</option><option value="Gachibowli">Gachibowli</option><option value="Manikonda">Manikonda</option><option value="Banjara Hills">Banjara Hills</option><option value="Other Hyderabad">Other Hyderabad Area</option></select><div id="otherAreaBox" class="hidden"><label>Enter your Hyderabad locality</label><input id="otherArea" placeholder="Enter your locality"></div><label>Full address</label><textarea id="address" placeholder="House number, street, landmark"></textarea></div><label>Payment</label><select id="payment"><option value="cash_on_delivery">Cash on delivery</option><option value="cash_on_pickup">Cash on pickup</option></select><label>Notes</label><textarea id="notes"></textarea><div id="customerAuthBox" style="margin:8px 0">
   <label>Customer Email</label>
@@ -302,7 +309,13 @@ footer strong {
 </div>
 
 <div id="customerSignedIn" class="hidden" style="margin:8px 0">
-  <span id="customerWho"></span>
+  <span id="customerWho"></span><button class="secondary" id="customerProfileBtn" type="button">
+  My Profile
+</button>
+
+<button class="secondary" id="customerOrdersBtn" type="button">
+  My Orders
+</button><div id="customerAccountDetails" class="hidden"></div>
   <button class="secondary" id="customerSignOut" type="button">
     Sign Out
   </button>
@@ -341,6 +354,24 @@ const customerSb=ready?createClient(URL,KEY,{
   }
 }):null;
 let menu=[],cart={},user=null,channel=null,customerUser=null;
+$('customerAccountPopup').insertBefore($('customerAuthBox'), $('closeCustomerAccount'));
+$('customerAccountPopup').insertBefore($('customerSignedIn'), $('closeCustomerAccount'));$('customerAccountBtn').onclick=(e)=>{
+  e.stopPropagation();
+  $('customerAccountPopup').classList.toggle('hidden');
+};
+
+$('closeCustomerAccount').onclick=()=>{
+  $('customerAccountPopup').classList.add('hidden');
+};
+
+document.addEventListener('click',(e)=>{
+  const popup=$('customerAccountPopup');
+  const button=$('customerAccountBtn');
+
+  if(!popup.contains(e.target)&&!button.contains(e.target)){
+    popup.classList.add('hidden');
+  }
+});
 function updateCustomerAuthUI(){
   const signedIn=!!customerUser;
 
@@ -361,8 +392,79 @@ function customerAuthMessage(message){
 customerSb.auth.onAuthStateChange((event,session)=>{
   customerUser=session?.user||null;
   updateCustomerAuthUI();
-});
+});$('customerProfileBtn').onclick=()=>{
+  if(!customerUser){
+    customerAuthMessage('Please sign in first.');
+    return;
+  }
 
+  const details=$('customerAccountDetails');
+  details.classList.remove('hidden');
+  details.textContent='Account Email: '+(customerUser.email||'');
+};
+
+$('customerOrdersBtn').onclick=async()=>{
+  if(!customerUser){
+    customerAuthMessage('Please sign in first.');
+    return;
+  }
+
+  const details=$('customerAccountDetails');
+  details.classList.remove('hidden');
+  details.textContent='Loading your orders...';
+
+  try{
+    const {data:orders,error}=await customerSb
+      .from('orders')
+      .select('id,order_number,status,order_type,total,created_at')
+      .eq('customer_user_id',customerUser.id)
+      .order('created_at',{ascending:false})
+      .limit(20);
+
+    if(error)throw error;
+
+    if(!orders?.length){
+      details.textContent='No orders found yet.';
+      return;
+    }
+
+    const {data:items,error:itemError}=await customerSb
+      .from('order_items')
+      .select('order_id,product_name,quantity,line_total')
+      .in('order_id',orders.map(o=>o.id));
+
+    if(itemError)throw itemError;
+
+    details.replaceChildren();
+
+    orders.forEach(order=>{
+      const card=document.createElement('div');
+      card.style.cssText='border:1px solid #eadfd4;padding:10px;margin:8px 0;border-radius:9px';
+
+      const heading=document.createElement('strong');
+      heading.textContent='Order #'+order.order_number;
+
+      const info=document.createElement('p');
+      info.textContent='Status: '+order.status+
+        ' | Type: '+order.order_type+
+        ' | Total: ₹'+order.total;
+
+      card.append(heading,info);
+
+      (items||[]).filter(i=>i.order_id===order.id).forEach(item=>{
+        const row=document.createElement('p');
+        row.textContent=item.product_name+
+          ' × '+item.quantity+' — ₹'+item.line_total;
+        card.append(row);
+      });
+
+      details.append(card);
+    });
+  }catch(error){
+    details.textContent='Unable to load your orders. Please try again.';
+    console.error('Customer order history error:',error);
+  }
+};
 $('customerSignUp').onclick=async()=>{
   const email=$('customerEmail').value.trim().toLowerCase();
   const password=$('customerPassword').value;
