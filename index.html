@@ -280,7 +280,34 @@ footer strong {
   text-transform: uppercase !important;
 }</style></head><body><header><div class="brand">♧ HOMEMADE <span>NONVEG FOOD</span></div><nav><button id="shopTab" class="active">⌂ Home</button><button id="orderNowTab">Order Now</button><button id="adminTab">Owner Dashboard</button></nav></header><main>
 <section id="shop"><div class="hero"><div class="hero-kicker">Freshly prepared • Homemade goodness</div><h1>Authentic Homemade Flavours</h1><p>Every Bite Feels Like Home ❤️</p><p>Freshly Prepared. Full of Flavour.</p><div class="hero-note">Home delivery across selected Hyderabad areas • Customer pickup available</div><div class="advance-notice">📅 Please place all orders at least 1 day in advance.</div></div><div class="layout"><section><div class="menu-section"><h2>Main Menu</h2><div id="mainProducts" class="products">Loading menu…</div></div><div class="menu-section"><h2>Pickles</h2><div class="pickle-subsection"><h3>Veg Pickles</h3><div id="vegPickles" class="products"><p class="empty-category">Veg pickles will be listed here.</p></div></div><div class="pickle-subsection"><h3>Non-Veg Pickles</h3><div id="nonvegPickles" class="products"><p class="empty-category">Loading pickles…</p></div></div></div></section><aside class="panel"><h2>Your cart</h2><div id="cart" class="muted">Your cart is empty.</div><div class="line"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="line"><span>Delivery</span><b id="fee">₹0</b></div><div class="total"><span>Total</span><span id="total">₹0</span></div>
-<label>Name</label><input id="customer" placeholder="Your name"><label>Mobile</label><input id="phone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"><label>Order type</label><select id="type"><option value="delivery">Home delivery</option><option value="pickup">Pickup</option></select><div id="addressBox"><label>Area</label><select id="area"><option value="Nizampet">Nizampet</option><option value="Bachupally">Bachupally</option><option value="Pragathi Nagar">Pragathi Nagar</option><option value="Miyapur">Miyapur</option><option value="Kukatpally">Kukatpally</option><option value="KPHB">KPHB</option><option value="Begumpet">Begumpet</option><option value="Ameerpet">Ameerpet</option><option value="Secunderabad">Secunderabad</option><option value="Madhapur">Madhapur</option><option value="Kondapur">Kondapur</option><option value="Hitech City">Hitech City</option><option value="Gachibowli">Gachibowli</option><option value="Manikonda">Manikonda</option><option value="Banjara Hills">Banjara Hills</option><option value="Other Hyderabad">Other Hyderabad Area</option></select><div id="otherAreaBox" class="hidden"><label>Enter your Hyderabad locality</label><input id="otherArea" placeholder="Enter your locality"></div><label>Full address</label><textarea id="address" placeholder="House number, street, landmark"></textarea></div><label>Payment</label><select id="payment"><option value="cash_on_delivery">Cash on delivery</option><option value="cash_on_pickup">Cash on pickup</option></select><label>Notes</label><textarea id="notes"></textarea><button class="primary" id="place">Place order</button><p class="muted">UPI will be added later.</p></aside></div></section>
+<label>Name</label><input id="customer" placeholder="Your name"><label>Mobile</label><input id="phone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile"><label>Order type</label><select id="type"><option value="delivery">Home delivery</option><option value="pickup">Pickup</option></select><div id="addressBox"><label>Area</label><select id="area"><option value="Nizampet">Nizampet</option><option value="Bachupally">Bachupally</option><option value="Pragathi Nagar">Pragathi Nagar</option><option value="Miyapur">Miyapur</option><option value="Kukatpally">Kukatpally</option><option value="KPHB">KPHB</option><option value="Begumpet">Begumpet</option><option value="Ameerpet">Ameerpet</option><option value="Secunderabad">Secunderabad</option><option value="Madhapur">Madhapur</option><option value="Kondapur">Kondapur</option><option value="Hitech City">Hitech City</option><option value="Gachibowli">Gachibowli</option><option value="Manikonda">Manikonda</option><option value="Banjara Hills">Banjara Hills</option><option value="Other Hyderabad">Other Hyderabad Area</option></select><div id="otherAreaBox" class="hidden"><label>Enter your Hyderabad locality</label><input id="otherArea" placeholder="Enter your locality"></div><label>Full address</label><textarea id="address" placeholder="House number, street, landmark"></textarea></div><label>Payment</label><select id="payment"><option value="cash_on_delivery">Cash on delivery</option><option value="cash_on_pickup">Cash on pickup</option></select><label>Notes</label><textarea id="notes"></textarea><div id="customerAuthBox" style="margin:8px 0">
+  <label>Customer Email</label>
+  <input id="customerEmail" type="email"
+         placeholder="Enter your email"
+         autocomplete="email">
+
+  <label>Password</label>
+  <input id="customerPassword" type="password"
+         placeholder="Enter your password"
+         autocomplete="current-password">
+
+  <button class="secondary" id="customerSignIn" type="button">
+    Sign In
+  </button>
+  <button class="secondary" id="customerSignUp" type="button">
+    Sign Up
+  </button>
+
+  <p id="customerAuthMessage" class="muted"></p>
+</div>
+
+<div id="customerSignedIn" class="hidden" style="margin:8px 0">
+  <span id="customerWho"></span>
+  <button class="secondary" id="customerSignOut" type="button">
+    Sign Out
+  </button>
+</div><button class="primary" id="place" disabled>Place order</button><p class="muted">UPI will be added later.</p></aside></div></section>
+  
 <section id="admin" class="hidden"><div class="admin-grid"><div class="panel static"><h2>Owner login</h2><div id="login"><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="signIn">Sign in</button><button class="secondary" id="forgotPassword" type="button" style="width:100%;margin-top:8px">Forgot password?</button></div><div id="resetPanel" class="hidden"><p class="muted">Enter your new owner password below.</p><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8"><button class="primary" id="saveNewPassword" type="button">Update password</button></div><div id="signed" class="hidden"><p id="who"></p><button class="secondary" id="signOut">Sign out</button></div></div><div class="panel static"><h2>Today's sales & profit</h2><div id="report" class="muted">Sign in to view.</div></div></div><div id="adminArea" class="hidden"><div class="panel static" style="margin-top:14px"><h2>Manage menu</h2><p class="muted">Add new products, edit details, prices and availability. Hidden products will not appear to customers.</p><div id="manage"></div><button class="primary" id="save">Save changes</button></div>
 <div class="panel static" style="margin-top:14px"><h2>Add new food item</h2><div class="admin-grid"><div><label>Product name</label><input id="newName" placeholder="e.g. Chicken Curry with Bone"></div><div><label>Selling price (₹)</label><input id="newPrice" type="number" min="1" step="1" placeholder="550"></div><div><label>Food cost (₹)</label><input id="newCost" type="number" min="0" step="1" placeholder="300"></div><div><label>Unit / pack size</label><input id="newUnit" placeholder="1 kg"></div><div><label>Menu category</label><input id="newCategory" list="categoryOptions" value="main" placeholder="Search category"><datalist id="categoryOptions"><option value="main" label="Main Menu"></option><option value="veg_pickle" label="Veg Pickles"></option><option value="nonveg_pickle" label="Non-Veg Pickles"></option></datalist></div></div><label>Description</label><textarea id="newDescription" placeholder="Short description for customers"></textarea><label>Food photo</label><input id="newImageFile" type="file" accept="image/png,image/jpeg,image/webp"><div id="newImagePreview" class="muted" style="margin-top:8px">No image selected. Choose a JPG, PNG or WebP photo (max 5 MB).</div><button class="primary" id="addProduct">Add product to menu</button><p class="muted">To remove an item from the customer menu, uncheck its Live option and save changes. This preserves old order records.</p></div><div class="panel static" style="margin-top:14px"><h2>Live orders</h2><div id="orders" class="orders"></div></div></div></section><section class="panel" id="trackOrderSection" style="margin-top:14px">
   <h2>Track My Order</h2>
@@ -305,7 +332,115 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const URL='https://ocfonttzvwjbtxpxhpnl.supabase.co', KEY='sb_publishable_WSma_NDzLJ9h9eJqFcJ0Jg_jo_zcEO6';
 const ready=URL.startsWith('https://')&&!URL.includes('PASTE_')&&KEY.length>20&&!KEY.includes('PASTE_');
 const sb=ready?createClient(URL,KEY):null,$=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
-let menu=[],cart={},user=null,channel=null;
+const customerSb=ready?createClient(URL,KEY,{
+  auth:{
+    storageKey:'homemade-customer-auth',
+    autoRefreshToken:true,
+    persistSession:true,
+    detectSessionInUrl:true
+  }
+}):null;
+let menu=[],cart={},user=null,channel=null,customerUser=null;
+function updateCustomerAuthUI(){
+  const signedIn=!!customerUser;
+
+  $('customerAuthBox').classList.toggle('hidden',signedIn);
+  $('customerSignedIn').classList.toggle('hidden',!signedIn);
+
+  $('customerWho').textContent=signedIn
+    ? 'Signed in: '+customerUser.email
+    : '';
+
+  $('place').disabled=!signedIn;
+}
+
+function customerAuthMessage(message){
+  $('customerAuthMessage').textContent=message;
+}
+
+customerSb.auth.onAuthStateChange((event,session)=>{
+  customerUser=session?.user||null;
+  updateCustomerAuthUI();
+});
+
+$('customerSignUp').onclick=async()=>{
+  const email=$('customerEmail').value.trim().toLowerCase();
+  const password=$('customerPassword').value;
+
+  if(!email||!password){
+    customerAuthMessage('Enter your email and password.');
+    return;
+  }
+
+  if(password.length<8){
+    customerAuthMessage('Password must contain at least 8 characters.');
+    return;
+  }
+
+  $('customerSignUp').disabled=true;
+
+  try{
+    const {data,error}=await customerSb.auth.signUp({
+      email,
+      password
+    });
+
+    if(error)throw error;
+
+    if(data.session){
+      customerUser=data.user;
+      updateCustomerAuthUI();
+    }else{
+      customerAuthMessage(
+        'Registration successful! Check your email to confirm your account, then sign in.'
+      );
+    }
+  }catch(e){
+    customerAuthMessage(e.message);
+  }finally{
+    $('customerSignUp').disabled=false;
+  }
+};
+
+$('customerSignIn').onclick=async()=>{
+  const email=$('customerEmail').value.trim().toLowerCase();
+  const password=$('customerPassword').value;
+
+  if(!email||!password){
+    customerAuthMessage('Enter your email and password.');
+    return;
+  }
+
+  $('customerSignIn').disabled=true;
+
+  try{
+    const {data,error}=await customerSb.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if(error)throw error;
+
+    customerUser=data.user;
+    updateCustomerAuthUI();
+  }catch(e){
+    customerAuthMessage(e.message);
+  }finally{
+    $('customerSignIn').disabled=false;
+  }
+};
+
+$('customerSignOut').onclick=async()=>{
+  const {error}=await customerSb.auth.signOut({scope:'local'});
+
+  if(error){
+    customerAuthMessage(error.message);
+    return;
+  }
+
+  customerUser=null;
+  updateCustomerAuthUI();
+};
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function show(t){$('shop').classList.toggle('hidden',t!=='shop');$('admin').classList.toggle('hidden',t!=='admin');$('shopTab').classList.toggle('active',t==='shop');$('adminTab').classList.toggle('active',t==='admin');if(t==='admin')session()}
 $('shopTab').onclick=()=>show('shop');$('orderNowTab').onclick=()=>{show('shop');document.getElementById('shop').scrollIntoView({behavior:'smooth'});};$('adminTab').onclick=()=>show('admin');
@@ -314,7 +449,22 @@ async function loadMenu(){if(!ready){$('mainProducts').innerHTML='<div class="no
 function drawCart(){let items=menu.filter(p=>cart[p.id]),sub=items.reduce((s,p)=>s+Number(p.selling_price)*cart[p.id],0),fee=items.length&&$('type').value==='delivery'?({'Nizampet':50,'Bachupally':50,'Pragathi Nagar':50,'Miyapur':50,'Kukatpally':50,'KPHB':50,'Begumpet':100,'Ameerpet':100,'Secunderabad':100,'Madhapur':100,'Kondapur':100,'Hitech City':100,'Gachibowli':150,'Manikonda':150,'Banjara Hills':150,'Other Hyderabad':199}[$('area').value]||199):0;$('cart').innerHTML=items.map(p=>`<div class="line"><div>${esc(p.name)}<br><button class="secondary" data-dec="${p.id}">−</button> ${cart[p.id]} <button class="secondary" data-inc="${p.id}">+</button></div><b>${money(p.selling_price*cart[p.id])}</b></div>`).join('')||'Your cart is empty.';$('subtotal').textContent=money(sub);$('fee').textContent=money(fee);$('total').textContent=money(sub+fee);document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{cart[b.dataset.dec]--;if(!cart[b.dataset.dec])delete cart[b.dataset.dec];drawCart()});document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{cart[b.dataset.inc]++;drawCart()})}
 $('place').onclick=async()=>{let type=$('type').value;if(!ready)return alert('Configure Supabase first.');let items=Object.entries(cart).map(([product_id,quantity])=>({product_id,quantity}));
 if(!items.length)return alert('Add food to cart.');
-if(items.reduce((total,item)=>total+item.quantity,0)<2)return alert('Minimum order quantity is 2 items in total.');if(type==='delivery'&&$('area').value==='Other Hyderabad'&&!$('otherArea').value.trim())return alert('Please enter your Hyderabad locality.');let payload={customer_name:$('customer').value.trim(),customer_phone:$('phone').value.trim(),order_type:type,delivery_area:type==='delivery'?($('area').value==='Other Hyderabad'?$('otherArea').value.trim():$('area').value):null,delivery_address:type==='delivery'?$('address').value.trim():null,payment_method:type==='delivery'?'cash_on_delivery':'cash_on_pickup',customer_notes:$('notes').value,items};$('place').disabled=true;try{let {data,error}=await sb.functions.invoke('create-order',{body:payload});if(error)throw error;alert(`Order #${data.order_number} submitted. Kitchen will contact you at 9849568488.`);cart={};drawCart()}catch(e){alert('Order failed: '+(e.message||e))}finally{$('place').disabled=false}};
+if(items.reduce((total,item)=>total+item.quantity,0)<2)return alert('Minimum order quantity is 2 items in total.');if(type==='delivery'&&$('area').value==='Other Hyderabad'&&!$('otherArea').value.trim())return alert('Please enter your Hyderabad locality.');let payload={customer_name:$('customer').value.trim(),customer_phone:$('phone').value.trim(),order_type:type,delivery_area:type==='delivery'?($('area').value==='Other Hyderabad'?$('otherArea').value.trim():$('area').value):null,delivery_address:type==='delivery'?$('address').value.trim():null,payment_method:type==='delivery'?'cash_on_delivery':'cash_on_pickup',customer_notes:$('notes').value,items};$('place').disabled=true;try{const {data:{session},error:sessionError} =
+  await customerSb.auth.getSession();
+
+if(sessionError) throw sessionError;
+
+if(!session){
+  alert('Please sign in before placing an order.');
+  return;
+}
+
+const {data,error}=await customerSb.functions.invoke('create-order',{
+  body:payload,
+  headers:{
+    Authorization:`Bearer ${session.access_token}`
+  }
+});if(error)throw error;alert(`Order #${data.order_number} submitted. Kitchen will contact you at 9849568488.`);cart={};drawCart()}catch(e){alert('Order failed: '+(e.message||e))}finally{$('place').disabled=!customerUser}};
 async function session(){if(!ready)return;let {data}=await sb.auth.getSession();user=data.session?.user||null;authUI()}
 function authUI(){$('login').classList.toggle('hidden',!!user);$('signed').classList.toggle('hidden',!user);$('adminArea').classList.toggle('hidden',!user);if(user){$('who').textContent='Signed in: '+user.email;loadAdmin()}else if(channel){sb.removeChannel(channel);channel=null}}
 $('signIn').onclick=async()=>{let {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)alert(error.message);else session()};
@@ -469,7 +619,32 @@ if(ready){
 }else{
   $('mainProducts').innerHTML='<div class="notice">Replace PASTE_PROJECT_URL and PASTE_PUBLISHABLE_KEY in index.html, then reload.</div>';
 }
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloading) return;
+
+      reloading = true;
+      window.location.reload();
+    });
+
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "./sw.js",
+        { updateViaCache: "none" }
+      );
+
+      await registration.update();
+
+      console.log("Website version check completed.");
+    } catch (error) {
+      console.error("Service Worker update failed:", error);
+    }
+  }, { once: true });
+}
 $('trackOrderBtn').addEventListener('click', async () => {
   const orderNumber = $('trackOrderNumber').value.trim();
   const phone = $('trackOrderPhone').value.replace(/\D/g, '');
