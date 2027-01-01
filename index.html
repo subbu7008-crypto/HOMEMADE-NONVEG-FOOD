@@ -655,7 +655,24 @@ const {data,error}=await customerSb.functions.invoke('create-order',{
   headers:{
     Authorization:`Bearer ${session.access_token}`
   }
-});if(error)throw error;alert(`Order #${data.order_number} submitted. Kitchen will contact you at 9849568488.`);cart={};drawCart()}catch(e){alert('Order failed: '+(e.message||e))}finally{$('place').disabled=!customerUser}};
+});if(error)throw error;alert(`Order #${data.order_number} submitted. Kitchen will contact you at 9849568488.`);cart={};drawCart()}catch(e){
+  console.error('Order submission failed:',e);
+
+  let detail=e.message||String(e);
+
+  if(e.context){
+    const response=e.context;
+
+    try{
+      const body=await response.clone().json();
+      detail+=' | HTTP '+response.status+': '+JSON.stringify(body);
+    }catch{
+      detail+=' | HTTP '+response.status+': '+await response.clone().text();
+    }
+  }
+
+  alert('Order failed: '+detail);
+}finally{$('place').disabled=!customerUser}};
 async function session(){if(!ready)return;let {data}=await sb.auth.getSession();user=data.session?.user||null;authUI()}
 function authUI(){$('login').classList.toggle('hidden',!!user);$('signed').classList.toggle('hidden',!user);$('adminArea').classList.toggle('hidden',!user);if(user){$('who').textContent='Signed in: '+user.email;loadAdmin()}else if(channel){sb.removeChannel(channel);channel=null}}
 $('signIn').onclick=async()=>{let {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)alert(error.message);else session()};
