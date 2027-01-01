@@ -365,13 +365,22 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 // Replace both placeholders with your project's URL and publishable key.
 const URL='https://ocfonttzvwjbtxpxhpnl.supabase.co', KEY='sb_publishable_WSma_NDzLJ9h9eJqFcJ0Jg_jo_zcEO6';
 const ready=URL.startsWith('https://')&&!URL.includes('PASTE_')&&KEY.length>20&&!KEY.includes('PASTE_');
-const sb=ready?createClient(URL,KEY):null,$=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const params = new URLSearchParams(window.location.search);
+
+const sb = ready ? createClient(URL, KEY, {
+  auth: {
+    detectSessionInUrl: params.get('reset') === '1'
+  }
+}) : null;
+
+const $ = id => document.getElementById(id);
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
 const customerSb=ready?createClient(URL,KEY,{
   auth:{
     storageKey:'homemade-customer-auth',
     autoRefreshToken:true,
     persistSession:true,
-    detectSessionInUrl:true
+    detectSessionInUrl: params.get('customerReset') === '1'
   }
 }):null;
 let menu=[],cart={},user=null,channel=null,customerUser=null;
